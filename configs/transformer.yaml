@@ -1,0 +1,49 @@
+seed: 42
+precision: bf16-mixed
+grad_clip: 1.0
+accumulate_grad_batches: 1
+max_steps: 200000
+val_check_interval: 1000
+default_root_dir: logs
+ckpt_dir: ckpts/transformer
+with_phycell: false
+token_reduction: none
+token_reduction_kwargs: {}
+
+phycell:
+  channels: 768
+  kernel_size: 3
+  alpha_init: 0.5
+  tv_weight: 0.0001
+  moment_weight: 0.0001
+  reg_weight: 0.001
+
+data:
+  data_root: "SkyFusion-XL/tokens"
+  hist_len: null
+  pred_len: null
+  batch_size: 8
+  num_workers: 8
+  drop_last: true
+
+transformer:
+  d_model: 768
+  n_layer: 16
+  n_head: 12
+  d_ff: 3072
+  dropout: 0.1
+  pos_encoding: axial
+  normalization: LayerNorm
+  rope_theta: 10000.0
+  qk_norm: false
+  label_smoothing: 0.1
+
+optimizer:
+  lr: 0.0003
+  betas: [0.9, 0.95]
+  weight_decay: 0.1
+
+sched:
+  warmup_steps: 2000
+  max_steps: 200000
+  cosine: true
